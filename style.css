@@ -1,0 +1,136 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 30px;
+    text-align: center;
+    background: #111827;
+    border-bottom: 1px solid #334155;
+}
+
+h1 {
+    color: #38bdf8;
+    letter-spacing: 3px;
+}
+
+h2 {
+    font-size: 20px;
+    color: #bae6fd;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: auto;
+    padding: 24px;
+}
+
+.controls, .preview {
+    min-width: 0;
+    padding: 24px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+}
+
+label {
+    display: block;
+    margin: 15px 0;
+}
+
+input:not([type=checkbox]), textarea, select {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+}
+
+textarea, select {
+    padding: 10px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+    border-radius: 6px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: auto;
+    border: 2px solid #38bdf8;
+    border-radius: 8px;
+    touch-action: none;
+    cursor: move;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+button {
+    padding: 13px 18px;
+    background: #0369a1;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0284c7;
+}
+
+button:focus-visible {
+    outline: 3px solid #fbbf24;
+}
+
+#reset {
+    background: #475569;
+    width: 100%;
+}
+
+#status {
+    color: #fbbf24;
+    text-align: center;
+}
+
+footer {
+    padding: 20px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
