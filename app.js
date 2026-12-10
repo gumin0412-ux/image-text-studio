@@ -23,6 +23,8 @@ const aligns = ["left", "center", "right"];
 const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
 
 let image = null;
+let imageRequestId = 0;
+let imageRequestId = 0;
 let dragging = false;
 
 function status(message) {
@@ -127,11 +129,25 @@ $("imageFile").addEventListener("change", event => {
         return;
     }
 
+    const requestId = ++imageRequestId;
+    event.target.value = "";
+    const requestId = ++imageRequestId;
+    event.target.value = "";
     const url = URL.createObjectURL(file);
     const loaded = new Image();
 
     loaded.onload = () => {
         URL.revokeObjectURL(url);
+        if (requestId !== imageRequestId) return;
+        if (loaded.naturalWidth * loaded.naturalHeight > 25000000) {
+            status("이미지 해상도가 너무 큽니다.");
+            return;
+        }
+        if (requestId !== imageRequestId) return;
+        if (loaded.naturalWidth * loaded.naturalHeight > 25000000) {
+            status("이미지 해상도가 너무 큽니다.");
+            return;
+        }
         image = loaded;
         draw();
         status("이미지 불러오기 완료");
@@ -139,7 +155,11 @@ $("imageFile").addEventListener("change", event => {
 
     loaded.onerror = () => {
         URL.revokeObjectURL(url);
-        status("이미지 파일을 읽을 수 없습니다.");
+        if (requestId === imageRequestId) {
+            if (requestId === imageRequestId) {
+            status("이미지 파일을 읽을 수 없습니다.");
+        }
+        }
     };
 
     loaded.src = url;
@@ -200,7 +220,7 @@ function downloadBlob(blob, filename) {
 function saveImage(type, filename) {
     try {
         canvas.toBlob(blob => {
-            if (!blob) {
+            if (!blob || blob.type !== type) {
                 status("이미지 생성에 실패했습니다.");
                 return;
             }
@@ -316,6 +336,8 @@ $("jsonFile").addEventListener("change", async event => {
 $("reset").onclick = () => {
     if (!confirm("모든 편집 내용을 초기화할까요?")) return;
 
+    imageRequestId++;
+    imageRequestId++;
     image = null;
     $("imageFile").value = "";
     $("jsonFile").value = "";
@@ -325,3 +347,5 @@ $("reset").onclick = () => {
 };
 
 applySettings(defaults);
+
+
