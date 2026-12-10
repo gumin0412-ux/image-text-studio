@@ -24,7 +24,6 @@ const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
 
 let image = null;
 let imageRequestId = 0;
-let imageRequestId = 0;
 let dragging = false;
 
 function status(message) {
@@ -115,6 +114,7 @@ function draw() {
 }
 
 $("imageFile").addEventListener("change", event => {
+    const requestId = ++imageRequestId;
     const file = event.target.files[0];
 
     if (!file) return;
@@ -129,20 +129,12 @@ $("imageFile").addEventListener("change", event => {
         return;
     }
 
-    const requestId = ++imageRequestId;
-    event.target.value = "";
-    const requestId = ++imageRequestId;
     event.target.value = "";
     const url = URL.createObjectURL(file);
     const loaded = new Image();
 
     loaded.onload = () => {
         URL.revokeObjectURL(url);
-        if (requestId !== imageRequestId) return;
-        if (loaded.naturalWidth * loaded.naturalHeight > 25000000) {
-            status("이미지 해상도가 너무 큽니다.");
-            return;
-        }
         if (requestId !== imageRequestId) return;
         if (loaded.naturalWidth * loaded.naturalHeight > 25000000) {
             status("이미지 해상도가 너무 큽니다.");
@@ -156,9 +148,7 @@ $("imageFile").addEventListener("change", event => {
     loaded.onerror = () => {
         URL.revokeObjectURL(url);
         if (requestId === imageRequestId) {
-            if (requestId === imageRequestId) {
             status("이미지 파일을 읽을 수 없습니다.");
-        }
         }
     };
 
@@ -337,7 +327,6 @@ $("reset").onclick = () => {
     if (!confirm("모든 편집 내용을 초기화할까요?")) return;
 
     imageRequestId++;
-    imageRequestId++;
     image = null;
     $("imageFile").value = "";
     $("jsonFile").value = "";
@@ -347,5 +336,4 @@ $("reset").onclick = () => {
 };
 
 applySettings(defaults);
-
 
