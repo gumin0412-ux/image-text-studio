@@ -50,3 +50,6 @@ index.html을 웹 브라우저에서 실행합니다.
 
 ## 배포 주소
 https://image-text-studio-ashy.vercel.app/
+
+## 배포 주소
+https://image-text-studio-a9cc.vercel.app
