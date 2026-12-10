@@ -48,8 +48,7 @@ index.html을 웹 브라우저에서 실행합니다.
 
 - 이미지 해상도는 최대 2500만 픽셀로 제한됩니다.
 
-## 배포 주소
-https://image-text-studio-ashy.vercel.app/
 
 ## 배포 주소
 https://image-text-studio-a9cc.vercel.app
+
