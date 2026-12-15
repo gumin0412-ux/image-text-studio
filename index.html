@@ -73,8 +73,9 @@
 </section>
 
 <section class="preview">
-<h2>실시간 미리보기</h2>
-<canvas id="canvas" width="800" height="600"></canvas>
+<h2 id="previewTitle">실시간 미리보기</h2>
+<canvas id="canvas" width="800" height="600" tabindex="0"
+        aria-labelledby="previewTitle" aria-describedby="previewHelp"></canvas>
 <p id="status" role="status">이미지를 선택하세요.</p>
 
 <div class="buttons">
@@ -87,7 +88,7 @@
 <input type="file" id="jsonFile" accept=".json,application/json">
 </label>
 
-<p>미리보기에서 드래그하여 텍스트 위치를 이동할 수 있습니다.</p>
+<p id="previewHelp">미리보기에서 드래그하거나, Tab으로 미리보기에 포커스를 둔 뒤 방향키로 텍스트를 이동하세요. 방향키는 1픽셀, Shift와 함께 누르면 10픽셀씩 이동합니다.</p>
 <p>JSON에는 편집 설정만 저장됩니다. 원본 이미지는 다시 선택해야 합니다.</p>
 </section>
 </main>

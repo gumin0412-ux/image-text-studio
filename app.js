@@ -174,6 +174,13 @@ Object.keys(defaults).forEach(key => {
     $(key).addEventListener("change", draw);
 });
 
+function setTextPosition(x, y) {
+    $("posX").value = Math.max(0, Math.min(canvas.width, x));
+    $("posY").value = Math.max(0, Math.min(canvas.height, y));
+
+    draw();
+}
+
 function moveText(event) {
     const rect = canvas.getBoundingClientRect();
 
@@ -185,11 +192,36 @@ function moveText(event) {
         (event.clientY - rect.top) * canvas.height / rect.height
     );
 
-    $("posX").value = Math.max(0, Math.min(800, x));
-    $("posY").value = Math.max(0, Math.min(600, y));
-
-    draw();
+    setTextPosition(x, y);
 }
+
+canvas.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+    const step = event.shiftKey ? 10 : 1;
+    let x = $("posX").valueAsNumber;
+    let y = $("posY").valueAsNumber;
+
+    switch (event.key) {
+        case "ArrowLeft":
+            x -= step;
+            break;
+        case "ArrowRight":
+            x += step;
+            break;
+        case "ArrowUp":
+            y -= step;
+            break;
+        case "ArrowDown":
+            y += step;
+            break;
+        default:
+            return;
+    }
+
+    event.preventDefault();
+    setTextPosition(x, y);
+});
 
 canvas.addEventListener("pointerdown", event => {
     dragging = true;

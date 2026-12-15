@@ -106,7 +106,7 @@ button:enabled:hover {
     background: #0284c7;
 }
 
-button:focus-visible {
+button:focus-visible, canvas:focus-visible {
     outline: 3px solid #fbbf24;
 }
 
