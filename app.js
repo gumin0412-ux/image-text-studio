@@ -141,6 +141,7 @@ $("imageFile").addEventListener("change", event => {
             return;
         }
         image = loaded;
+        $("removeImage").disabled = false;
         draw();
         status("이미지 불러오기 완료");
     };
@@ -154,6 +155,19 @@ $("imageFile").addEventListener("change", event => {
 
     loaded.src = url;
 });
+
+function clearImage() {
+    imageRequestId++;
+    image = null;
+    $("imageFile").value = "";
+    $("removeImage").disabled = true;
+}
+
+$("removeImage").onclick = () => {
+    clearImage();
+    draw();
+    status("이미지 제거 완료");
+};
 
 Object.keys(defaults).forEach(key => {
     $(key).addEventListener("input", draw);
@@ -326,9 +340,7 @@ $("jsonFile").addEventListener("change", async event => {
 $("reset").onclick = () => {
     if (!confirm("모든 편집 내용을 초기화할까요?")) return;
 
-    imageRequestId++;
-    image = null;
-    $("imageFile").value = "";
+    clearImage();
     $("jsonFile").value = "";
 
     applySettings(defaults);
