@@ -1,0 +1,22 @@
+﻿[
+    {
+        "Hash":  "01BF50C438CCBB43AA19F6E24F5DA5527484D24080F97D70DAD85FEC19FB722A",
+        "File":  "fixed-checks.json"
+    },
+    {
+        "Hash":  "DBBA5FB438975569FE5D347A69951E3F5F36A69AFDC6DA62409E252270B1BE31",
+        "File":  "checks.cjs"
+    },
+    {
+        "Hash":  "E4F03CA4B477B8FD278F8738D0E218A18E931217D2569334A98B5537A1EEB60E",
+        "File":  "task-plan.md"
+    },
+    {
+        "Hash":  "857AD50D54712CCF3FB562911C17426F1390D2F22D11D65952E1995D1A28350C",
+        "File":  "common-request.txt"
+    },
+    {
+        "Hash":  "240AFD6AF19B2A89A4DDEB68D57489406016B0BE433C456D993C735DBAC33D50",
+        "File":  "limits.json"
+    }
+]

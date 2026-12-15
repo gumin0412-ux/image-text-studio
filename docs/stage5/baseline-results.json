@@ -1,0 +1,72 @@
+[
+  {
+    "id": "S5-01",
+    "title": "기존 화면 및 캔버스",
+    "expected": "화면 정상 로딩, 캔버스 800x600, JavaScript 오류 없음",
+    "actual": "Canvas 800x600, initial text correct",
+    "status": "PASS"
+  },
+  {
+    "id": "S5-02",
+    "title": "텍스트 실시간 합성",
+    "expected": "텍스트 변경 후 캔버스 출력 변경",
+    "actual": "Actual canvas image changed",
+    "status": "PASS"
+  },
+  {
+    "id": "S5-03",
+    "title": "PNG 이미지 업로드",
+    "expected": "PNG 업로드 완료 및 실제 캔버스 픽셀 변경",
+    "actual": "PNG upload and canvas pixel verified",
+    "status": "PASS"
+  },
+  {
+    "id": "S5-04",
+    "title": "JSON 설정 불러오기",
+    "expected": "텍스트, 글자 크기, 위치 설정 복원",
+    "actual": "JSON settings restored",
+    "status": "PASS"
+  },
+  {
+    "id": "S5-05",
+    "title": "잘못된 JSON 처리",
+    "expected": "오류 안내 표시 및 이전 텍스트 유지",
+    "actual": "Invalid JSON rejected without losing state",
+    "status": "PASS"
+  },
+  {
+    "id": "S5-06",
+    "title": "PNG 다운로드 내용 검증",
+    "expected": "정상 PNG 파일 서명 및 800x600 해상도",
+    "actual": "PNG signature and dimensions verified",
+    "status": "PASS"
+  },
+  {
+    "id": "S5-07",
+    "title": "이미지만 제거",
+    "expected": "업로드 이미지 제거 및 기존 텍스트 유지",
+    "actual": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#removeImage')\u001b[22m\n",
+    "status": "FAIL"
+  },
+  {
+    "id": "S5-08",
+    "title": "이미지 제거 버튼 상태",
+    "expected": "이미지 존재 여부에 따라 제거 버튼 활성화 및 비활성화",
+    "actual": "locator.isDisabled: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#removeImage')\u001b[22m\n",
+    "status": "FAIL"
+  },
+  {
+    "id": "S5-09",
+    "title": "키보드 텍스트 이동",
+    "expected": "캔버스에서 방향키 입력 시 텍스트 위치 1픽셀 이동",
+    "actual": "Expected values to be strictly equal:\n\nfalse !== true\n",
+    "status": "FAIL"
+  },
+  {
+    "id": "S5-10",
+    "title": "키보드 빠른 이동 및 경계 제한",
+    "expected": "Shift 방향키로 10픽셀 이동하며 캔버스 범위를 넘지 않음",
+    "actual": "Expected values to be strictly equal:\n\n'400' !== '410'\n",
+    "status": "FAIL"
+  }
+]

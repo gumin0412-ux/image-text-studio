@@ -1,0 +1,6 @@
+﻿{
+    "timeLimitMinutes":  20,
+    "requestLimitPerSession":  1,
+    "sameInitialRequest":  "docs/stage5/common-request.txt",
+    "fixedAt":  "2026-12-15T09:35:09.4784272+09:00"
+}
