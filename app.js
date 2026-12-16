@@ -5,7 +5,7 @@ const canvas = $("canvas");
 const ctx = canvas.getContext("2d");
 
 const defaults = {
-    text: "Hello World",
+    text: "",
     fontSize: 48,
     color: "#ffffff",
     font: "Arial",
@@ -381,3 +381,29 @@ $("reset").onclick = () => {
 
 applySettings(defaults);
 
+
+
+// KTX-청룡 기본 이미지 자동 불러오기
+function loadDefaultTrain() {
+    const requestId = ++imageRequestId;
+    const train = new Image();
+
+    train.onload = () => {
+        if (requestId !== imageRequestId) return;
+
+        image = train;
+        $("removeImage").disabled = false;
+        draw();
+        status("KTX-청룡 이미지 불러오기 완료");
+    };
+
+    train.onerror = () => {
+        if (requestId === imageRequestId) {
+            status("이미지를 선택하세요.");
+        }
+    };
+
+    train.src = "cheongryong.jpg";
+}
+
+loadDefaultTrain();
